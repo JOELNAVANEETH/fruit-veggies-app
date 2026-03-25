@@ -1,81 +1,159 @@
-Sure! Here’s a **simple `README.md`** tailored for your **minimal Fruits & Veggies React app** with Add to Cart and Place Order functionality:
+# 🍎 Fruits & Veggies App
+
+A full-stack web application to manage products and place orders, built using **Spring Boot**, **React**, and **MySQL**.
 
 ---
 
-### `README.md`
+## 🚀 Tech Stack
 
-```markdown
-# Fruits & Veggies Shop
+### 🔹 Backend
 
-A minimal React frontend app for displaying products, adding them to a cart, and placing an order.  
+* Java 21
+* Spring Boot
+* Spring Data JPA
+* MySQL
 
-This project is designed to work with a backend (e.g., Spring Boot) but can also run locally in a simple setup.
+### 🔹 Frontend
 
----
-
-## Features
-
-- Display a list of products (fruits and veggies)  
-- Add products to a cart  
-- Place an order (alerts the number and names of products in the cart)  
+* React (Create React App)
+* JavaScript (Fetch API)
 
 ---
 
-## File Structure
+## 📂 Project Structure
 
 ```
-
-fruitapp/
-├─ public/
-│    └─ index.html
-├─ src/
-│    ├─ App.js
-│    ├─ ProductList.js
-│    ├─ Cart.js
-│    └─ index.js
-├─ package.json
-└─ README.md
-
-````
+fruits-veggies-app/
+├── Fruits-veggies/      # Spring Boot Backend
+└── fruits-frontend/     # React Frontend
+```
 
 ---
 
-## Setup
+## ⚙️ Features
 
-1. Clone the repository:
+### 🥕 Product Management
+
+* Add products
+* View all products
+* Track available quantity
+
+### 🛒 Order System
+
+* Place orders
+* Multiple items per order
+* Automatic stock reduction
+* Total amount calculation
+
+---
+
+## 🔗 API Endpoints
+
+### 📦 Products
+
+* `GET /products` → Get all products
+* `POST /products` → Add new product
+
+### 🛒 Orders
+
+* `GET /orders` → Get all orders
+* `POST /orders` → Place order
+
+---
+
+## 🧪 Sample Request (Place Order)
+
+```json
+{
+  "customerName": "John",
+  "items": [
+    {
+      "product": { "id": 1 },
+      "quantity": 2
+    }
+  ]
+}
+```
+
+---
+
+## ▶️ How to Run
+
+### 🔹 Backend
 
 ```bash
-git clone <your-repo-url>
-cd fruitapp
-````
+cd Fruits-veggies
+./mvnw spring-boot:run
+```
 
-2. Install dependencies:
+Runs on:
+
+```
+http://localhost:8080
+```
+
+---
+
+### 🔹 Frontend
 
 ```bash
+cd fruits-frontend
 npm install
-```
-
-3. Run locally (optional):
-
-```bash
 npm start
 ```
 
-* App will open at `http://localhost:3000`
+Runs on:
 
-4. Build for deployment:
-
-```bash
-npm run build
 ```
-
-* Ready to deploy on platforms like Render, Netlify, or Vercel.
+http://localhost:3000
+```
 
 ---
 
-## Notes
+## ⚠️ Configuration
 
-* Cart and orders are handled locally in this minimal setup.
-* For full backend integration, connect to a REST API to fetch products and post orders.
+Update your database credentials in:
+
+```
+src/main/resources/application.properties
 ```
 
+Example:
+
+```properties
+spring.datasource.url=jdbc:mysql://localhost:3306/fruits_db
+spring.datasource.username=root
+spring.datasource.password=YOUR_PASSWORD
+```
+
+---
+
+## 🌐 CORS Configuration
+
+Global CORS is enabled to allow frontend communication:
+
+```java
+.allowedOrigins("http://localhost:3000")
+```
+
+---
+
+## 🎯 Future Improvements
+
+* Add authentication (Login/Register)
+* Improve UI with Tailwind CSS
+* Add cart system (multiple products)
+* Deploy to cloud (Render + Netlify)
+
+---
+
+## 👨‍💻 Author
+
+**Joel Navaneeth**
+
+---
+
+## ⭐ If you like this project
+
+Give it a ⭐ on GitHub!
+"# fruits-veggies-app" 
